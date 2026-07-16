@@ -5,14 +5,23 @@ import { IoIosArrowBack } from "react-icons/io";
 const Motivate = () => {
     const [autoscroll, setautoscroll] = useState(0)
     const first = useRef(null)
+    //useEffect use
     useEffect(() => {
       const timer = setInterval(() => {
     if(first.current){
+       const maxscrol = first.current.scrollWidth - first.current.clientWidth;
         const scrol = first.current.scrollLeft + 1;
-        first.current.scrollLeft = scrol;
-        setautoscroll(scrol)
-    }return()=>clearInterval(timer)
-      },30 );
+        if(scrol >= maxscrol){
+               first.current.scrollLeft = 0;
+               setautoscroll(0)
+        }else{
+first.current.scrollLeft = scrol
+setautoscroll(scrol)
+        }
+    
+    }
+    return()=>clearInterval(timer)
+      },300 );
     
       
     }, [])
