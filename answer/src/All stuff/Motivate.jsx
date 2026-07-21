@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { GrNext } from "react-icons/gr";
 import { IoIosArrowBack } from "react-icons/io";
+import Chanle from './Chanle';
 
 const Motivate = () => {
+  
     const [autoscroll, setautoscroll] = useState(0)
     const first = useRef(null)
-    //useEffect use
+  
     useEffect(() => {
       const timer = setInterval(() => {
     if(first.current){
@@ -139,15 +141,18 @@ href="https://www.youtube.com/@MindsetMasteryStudio-1.3M">Watch her videos</a>
                 return(
 <div key={index} >
 <a href={item.channelLink} target='blank'>
-    <div onChange={scroll}  className='flex flex-col items-center w-24 '>
+    <div onChange={scroll}  className='flex flex-col scrollbar-hide  items-center w-24 '>
     <img className='w-25 h-25  aspect-square object-cover rounded-full' src={item.img} alt={item.name} />
     <p className='text-center font-semibold text-base mt-2'>{item.name}</p>
+    
     </div>
 </a>
 </div>
                 )
             })}
+
          </div>
+<Chanle/>
     </div>
   )
 }
